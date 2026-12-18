@@ -19,7 +19,7 @@ All Geniffy calls live in [lib/memory.ts](lib/memory.ts):
 - `correctMemory()`: exposes Geniffy's correction operation for a stopped medicine or dose change.
 - `forget()`: erases the patient's entire Geniffy space.
 
-The server-selected patient identity is validated in [lib/session.ts](lib/session.ts). The browser never sends a patient ID to choose a memory space. The demo sign-in is intentionally a single fictional patient, not production authentication.
+The server-selected patient identity is validated in [lib/session.ts](lib/session.ts). The browser never sends a patient ID to choose a memory space. After explicit consent, the demo seeds two fictional cross-hospital visits (SSKM allergy and NRS prescription/test) into that patient's Geniffy space using stable external IDs, then fetches a fresh briefing. The demo sign-in is intentionally a single fictional patient, not production authentication.
 
 ## Run locally
 
@@ -31,6 +31,18 @@ cp .env.example .env.local
 ```
 
 Set `GENIFFY_API_KEY` in `.env.local`. Set a long random `SESSION_SECRET` before deploying. Keep both server-side; never use a `NEXT_PUBLIC_` prefix.
+
+Run the isolated Geniffy save → wait → briefing → forget check (uses a temporary space and deletes it afterward):
+
+```bash
+# Linux/macOS
+export GENIFFY_API_KEY=your_key
+npm run test:geniffy
+
+# PowerShell
+$env:GENIFFY_API_KEY="your_key"
+npm run test:geniffy
+```
 
 ```bash
 npm run dev
