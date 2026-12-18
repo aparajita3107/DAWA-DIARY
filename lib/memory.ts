@@ -10,8 +10,11 @@ export async function recall(patientId: string, cue: string): Promise<string> {
   const result = await spaceFor(patientId).briefing({ cue });
   return result || "Nothing is known about this patient yet.";
 }
-export async function remember(patientId: string, text: string) {
-  return spaceFor(patientId).memories.add({ text, title: "DAWA DIARY visit" });
+export async function remember(patientId: string, text: string, externalId?: string) {
+  const mem = spaceFor(patientId);
+  const source = await mem.memories.add({ text, title: "DAWA DIARY visit", ...(externalId ? { externalId } : {}) });
+  await mem.sources.wait(source.id);
+  return source;
 }
 export async function patientContext(patientId: string) {
   return spaceFor(patientId).context("What health history, allergies, medicines and tests are recorded for this patient?");
